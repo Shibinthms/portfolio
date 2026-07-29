@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0A0A0A;
+  --foreground: #F0E6D3; /* Headline text: warm off-white/cream */
+  --body-text: #E5E5E5;  /* Body text: light gray */
+  --accent: #E4552B;      /* Primary accent: burnt orange */
+  --accent-muted: rgba(228, 85, 43, 0.1);
+  --muted: #A3A3A3;
+  --muted-foreground: #737373;
+  
+  --card: #131313;
+  --card-border: #1F1F1F;
+  --grid-color: rgba(255, 255, 255, 0.015);
+}
+
+.dark {
+  --background: #0A0A0A;
+  --foreground: #F0E6D3;
+  --body-text: #E5E5E5;
+  --accent: #E4552B;
+  --accent-muted: rgba(228, 85, 43, 0.1);
+  --muted: #A3A3A3;
+  --muted-foreground: #737373;
+  --card: #131313;
+  --card-border: #1F1F1F;
+  --grid-color: rgba(255, 255, 255, 0.015);
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-body-text: var(--body-text);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-accent: var(--accent);
+  --color-accent-muted: var(--accent-muted);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --font-sans: var(--font-sans), sans-serif;
+  --font-display: var(--font-display), sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--body-text);
+  font-family: var(--font-sans);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 0px; /* Editorial style uses sharp corners */
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Subtle dot grid pattern */
+.bg-grid-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, var(--grid-color) 1px, transparent 1px);
+}
+
+/* Scroll Offset for sticky navbar */
+html {
+  scroll-padding-top: 80px;
+}
